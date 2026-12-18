@@ -253,6 +253,14 @@ h2 {
 .logo img { width: 30px; height: 30px; object-fit: contain; }
 .logo-text { color: #111; font-size: 14px; font-weight: 700; }
 
+/* Press: date on the left, article on the right */
+.press { list-style: none; padding: 0; margin: 0; }
+.press li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.press time { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.press a.title { font-weight: 600; text-decoration: none; }
+.press a.title:hover { text-decoration: underline; }
+.press .meta { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -275,4 +283,5 @@ footer {
 @media (max-width: 720px) {
   .paper { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
   .timeline .line { flex-direction: column; }
+  .press li { grid-template-columns: 1fr; }
 }
