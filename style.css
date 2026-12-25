@@ -251,7 +251,6 @@ h2 {
   border-radius: 10px;
 }
 .logo img { width: 30px; height: 30px; object-fit: contain; }
-.logo-text { color: #111; font-size: 14px; font-weight: 700; }
 
 /* Press: date on the left, article on the right */
 .press { list-style: none; padding: 0; margin: 0; }
