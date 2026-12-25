@@ -164,7 +164,7 @@ h2 {
 .venue { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px; }
 .summary { font-size: 15px; margin: 0 0 14px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
-.links a {
+.links a, .bib summary {
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -173,7 +173,16 @@ h2 {
   text-decoration: none;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
-.links a:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.links a:hover, .bib summary:hover, .bib[open] summary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* BibTeX entries: a pill that opens to full width below the other links */
+.bib[open] { flex-basis: 100%; min-width: 0; }
+.bib summary { display: inline-block; cursor: pointer; list-style: none; }
+.bib summary::-webkit-details-marker { display: none; }
+.bib > div { position: relative; margin-top: 10px; }
+.bib pre { margin: 0; padding: 40px 14px 14px; max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: 500 12px var(--font); cursor: pointer; }
+.copy:hover { background: var(--hover); }
 
 /* Talk thumbnails with a play button, and the video modal */
 .thumb { position: relative; display: block; border-radius: 12px; overflow: hidden; }
