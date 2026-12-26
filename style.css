@@ -101,7 +101,9 @@ a:hover { text-decoration-color: currentColor; }
 }
 .socials a:hover { background: var(--hover); transform: translateY(-2px); }
 .socials svg { width: 20px; height: 20px; }
-.downloads { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+.downloads { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 18px; color: var(--muted); font-size: 14px; line-height: 1.4; text-align: left; text-decoration: none; }
+.downloads[hidden] { display: none; }
+.downloads:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .downloads strong { color: var(--fg); }
 .toc { display: flex; flex-direction: column; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
 .toc a { color: var(--muted); font-size: 14px; padding: 5px 0; text-decoration: none; }
@@ -288,6 +290,7 @@ footer {
   .sidebar { position: static; text-align: center; }
   .photo { max-width: 220px; margin: 0 auto; }
   .affil, .socials, .toc { justify-content: center; }
+  .downloads { margin-left: auto; margin-right: auto; }
   .toc { flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
 }
 @media (max-width: 720px) {
