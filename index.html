@@ -132,6 +132,7 @@
           <h3>Universal Brain Model: A unified architecture to scale with human brain activity</h3>
           <p class="authors">Hubert Banville*, Stéphane d'Ascoli*, <strong>Simon Dahan*</strong>, Julien Gadonneix*, Bruno Aristimunha*, … Jean-Rémi King · *co-leads</p>
           <p class="summary">One AI model for the five main ways of recording human brain activity (EEG, MEG, intracranial EEG, fMRI and fNIRS), trained on 113,000 hours of recordings from more than 35,000 people. On NeuralBench, extended to 79 tasks on 102 public datasets, it obtains the best overall score with each recording technique, ahead of 60 existing models.</p>
+          <p class="downloads" id="hf-downloads" hidden><strong></strong> downloads on Hugging Face, all model sizes</p>
           <div class="links">
             <a href="https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf" target="_blank" rel="noopener">Paper</a>
             <a href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener">Code</a>
@@ -457,6 +458,23 @@
     sync();
   });
   sync();
+
+  // Universal Brain Model: all-time Hugging Face downloads, summed over the model sizes.
+  // The line stays hidden if Hugging Face can't be reached.
+  (async () => {
+    try {
+      const url = "https://huggingface.co/api/models?author=facebook&search=universal-brain&expand[]=downloadsAllTime";
+      const response = await fetch(url);
+      if (!response.ok) return;
+      const total = (await response.json())
+        .filter((model) => model.id.startsWith("facebook/universal-brain-"))
+        .reduce((sum, model) => sum + (model.downloadsAllTime || 0), 0);
+      if (!total) return;
+      const line = document.getElementById("hf-downloads");
+      line.querySelector("strong").textContent = total.toLocaleString("en-US");
+      line.hidden = false;
+    } catch (e) {}
+  })();
 
   // BibTeX: copy the entry to the clipboard.
   document.querySelectorAll(".copy").forEach((button) => {
